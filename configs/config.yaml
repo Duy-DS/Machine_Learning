@@ -1,0 +1,98 @@
+project:
+  name: hotel-booking-cancellation-ml
+  random_state: 42
+
+data:
+  raw_path: data/raw/hotel_bookings.csv
+  processed_path: data/processed/hotel_bookings_clean.csv
+  target_col: is_canceled
+  test_size: 0.3
+  stratify: true
+
+preprocessing:
+  drop_duplicates: true
+  # Strict anti-leakage exclusions:
+  # - reservation_status, reservation_status_date: post-outcome target leakage
+  # - assigned_room_type: often finalized near check-in (leakage risk)
+  # - arrival_date_year: prevents overfitting to historical years (2015-2017)
+  drop_cols:
+    - reservation_status
+    - reservation_status_date
+    - assigned_room_type
+    - arrival_date_year
+  top_k_countries: 15
+  top_k_agents: 20
+
+features:
+  numeric_cols:
+    - lead_time
+    - arrival_date_week_number
+    - arrival_date_day_of_month
+    - stays_in_weekend_nights
+    - stays_in_week_nights
+    - adults
+    - children
+    - babies
+    - is_repeated_guest
+    - previous_cancellations
+    - previous_bookings_not_canceled
+    - booking_changes
+    - days_in_waiting_list
+    - adr
+    - required_car_parking_spaces
+    - total_of_special_requests
+    - total_stay
+    - total_guests
+    - cancellation_rate
+    - adr_per_guest
+  categorical_cols:
+    - hotel
+    - arrival_date_month
+    - meal
+    - country_grouped
+    - market_segment
+    - distribution_channel
+    - reserved_room_type
+    - deposit_type
+    - agent_grouped
+    - has_company
+    - customer_type
+
+training:
+  cv_folds: 5
+  scoring: roc_auc
+  models:
+    logistic_regression:
+      max_iter: 1000
+      C: 0.1
+      class_weight: balanced
+    decision_tree:
+      max_depth: 12
+      min_samples_leaf: 20
+      class_weight: balanced
+    random_forest:
+      n_estimators: 200
+      max_depth: 18
+      min_samples_leaf: 5
+      class_weight: balanced_subsample
+      n_jobs: -1
+    xgboost:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.08
+      subsample: 0.8
+      colsample_bytree: 0.8
+      n_jobs: -1
+    lightgbm:
+      n_estimators: 300
+      num_leaves: 63
+      learning_rate: 0.06
+      subsample: 0.8
+      colsample_bytree: 0.8
+      n_jobs: -1
+
+artifacts:
+  models_dir: models
+  assets_dir: assets
+  reports_dir: docs/reports
+

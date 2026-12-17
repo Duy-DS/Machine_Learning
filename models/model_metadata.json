@@ -1,0 +1,130 @@
+{
+  "best_model": "LightGBM",
+  "optimal_threshold": 0.58,
+  "oof_f1_canceled_at_threshold": 0.7194,
+  "test_metrics_default_0_5": {
+    "accuracy": 0.8171936382013044,
+    "precision_macro": 0.7773989167502227,
+    "recall_macro": 0.8243284409616,
+    "f1_macro": 0.7907928604186986,
+    "precision_canceled": 0.6245230483654739,
+    "recall_canceled": 0.8401775804661488,
+    "f1_canceled": 0.7164744158532979,
+    "tn": 15370,
+    "fp": 3641,
+    "fn": 1152,
+    "tp": 6056,
+    "roc_auc": 0.910045306587208,
+    "pr_auc": 0.7964804559424822
+  },
+  "test_metrics_tuned_threshold": {
+    "accuracy": 0.8340516419390518,
+    "precision_macro": 0.7909041471274247,
+    "recall_macro": 0.8201047048466771,
+    "f1_macro": 0.8024108443837177,
+    "precision_canceled": 0.6676840004695387,
+    "recall_canceled": 0.7891231964483907,
+    "f1_canceled": 0.7233420232720799,
+    "tn": 16180,
+    "fp": 2831,
+    "fn": 1520,
+    "tp": 5688,
+    "roc_auc": 0.910045306587208,
+    "pr_auc": 0.7964804559424822
+  },
+  "top_shap_features": [
+    {
+      "feature": "required_car_parking_spaces",
+      "mean_abs_shap": 0.9546896794596917
+    },
+    {
+      "feature": "country_PRT",
+      "mean_abs_shap": 0.7899753923707178
+    },
+    {
+      "feature": "market_segment_Online TA",
+      "mean_abs_shap": 0.5555145732150272
+    },
+    {
+      "feature": "lead_time",
+      "mean_abs_shap": 0.4332907460122324
+    },
+    {
+      "feature": "total_of_special_requests",
+      "mean_abs_shap": 0.39978306833608585
+    },
+    {
+      "feature": "agent_9",
+      "mean_abs_shap": 0.2624173095945626
+    },
+    {
+      "feature": "booking_changes",
+      "mean_abs_shap": 0.1842411557799015
+    },
+    {
+      "feature": "customer_type_Transient",
+      "mean_abs_shap": 0.17743397834228336
+    },
+    {
+      "feature": "agent_240",
+      "mean_abs_shap": 0.14258961182716243
+    },
+    {
+      "feature": "adr",
+      "mean_abs_shap": 0.13187150193434305
+    },
+    {
+      "feature": "market_segment_Offline TA/TO",
+      "mean_abs_shap": 0.11796511132353156
+    },
+    {
+      "feature": "agent_7",
+      "mean_abs_shap": 0.11156819383249093
+    },
+    {
+      "feature": "cancellation_rate",
+      "mean_abs_shap": 0.10186208275553303
+    },
+    {
+      "feature": "previous_bookings_not_canceled",
+      "mean_abs_shap": 0.09995442892807002
+    },
+    {
+      "feature": "arrival_date_week_number",
+      "mean_abs_shap": 0.08929459317623054
+    }
+  ],
+  "feature_columns_raw": [
+    "hotel",
+    "lead_time",
+    "arrival_date_month",
+    "arrival_date_week_number",
+    "arrival_date_day_of_month",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "meal",
+    "country",
+    "market_segment",
+    "distribution_channel",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "reserved_room_type",
+    "booking_changes",
+    "deposit_type",
+    "agent",
+    "days_in_waiting_list",
+    "customer_type",
+    "adr",
+    "required_car_parking_spaces",
+    "total_of_special_requests",
+    "total_stay",
+    "total_guests",
+    "cancellation_rate",
+    "adr_per_guest",
+    "has_company"
+  ]
+}
